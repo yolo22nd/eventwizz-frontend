@@ -11,7 +11,7 @@ const DetailsPage = () => {
     useEffect(() => {
         const fetchRegisteredStudents = async () => {
             try {
-                const response = await axios.post('http://127.0.0.1:8000/committee/regi_students/', {
+                const response = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/committee/regi_students/', {
                     name: location.state.name
                 }, {
                     headers: {

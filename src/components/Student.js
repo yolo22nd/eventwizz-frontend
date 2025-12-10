@@ -45,7 +45,7 @@ const Student = () => {
 
   const fetchData = async () => {
     try {
-      let response = await axios.post('http://127.0.0.1:8000/events/all/', { headers: { 'Content-Type': 'application/json' } });
+      let response = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/all/', { headers: { 'Content-Type': 'application/json' } });
       const data = response.data;
       setEvents(data);
       if (events) setRender(true);

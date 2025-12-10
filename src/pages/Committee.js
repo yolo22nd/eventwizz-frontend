@@ -68,7 +68,7 @@ function Committee() {
   const getEventData = async () => {
     try {
       setCommitteeEventData([])
-      let res = await axios.post('http://127.0.0.1:8000/events/display/', { headers: { 'Content-Type': 'application/json' } });
+      let res = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/display/', { headers: { 'Content-Type': 'application/json' } });
       let eventData = await res.data;
       let dummyData = [];
       eventData.map((e) => {
@@ -86,7 +86,7 @@ function Committee() {
   
   const getApprovedEventData = async () => {
     try {
-        let res = await axios.post('http://127.0.0.1:8000/events/display/student/', { name: user.name }, { headers: { 'Content-Type': 'application/json' } });
+        let res = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/display/student/', { name: user.name }, { headers: { 'Content-Type': 'application/json' } });
         setApprovedEventData(res.data);
         if(res.data) setRender(true);
     } catch (error) {
@@ -96,7 +96,7 @@ function Committee() {
 
   const getRejectedEventData = async () => {
       try {
-          let res = await axios.post('http://127.0.0.1:8000/events/display/student/rejected/', { name: user.name }, { headers: { 'Content-Type': 'application/json' } });
+          let res = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/display/student/rejected/', { name: user.name }, { headers: { 'Content-Type': 'application/json' } });
           setRejectedEventData(res.data);
           if(res.data) setRender(true);
       } catch (error) {
@@ -106,7 +106,7 @@ function Committee() {
 
   const getPendingEventData = async () => {
       try {
-          let res = await axios.post('http://127.0.0.1:8000/booking/display/pending/', { name: user.name }, { headers: { 'Content-Type': 'application/json' } });
+          let res = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/booking/display/pending/', { name: user.name }, { headers: { 'Content-Type': 'application/json' } });
           setPendingEventData(res.data);
           if(res.data) setRender(true);
       } catch (error) {

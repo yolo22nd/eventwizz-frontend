@@ -22,7 +22,7 @@ const Venue = () => {
   const getVacancy = async () => {
     try {
       let res = await axios.post(
-        "http://127.0.0.1:8000/venue/available/",
+        "https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/venue/available/",
         { date: state.date },
         { headers: { "Content-Type": "application/json" } }
       );
@@ -51,7 +51,7 @@ const Venue = () => {
   const getEventData = async () => {
     try {
       setCommitteeEventData([])
-      let res = await axios.post('http://127.0.0.1:8000/events/display/', { 
+      let res = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/display/', { 
         date: state.date
       }, { 
         headers: { 'Content-Type': 'application/json' } 
@@ -77,7 +77,7 @@ const Venue = () => {
   const handleSubmit = async () => {
     try {
       let res = await axios.post(
-        "http://127.0.0.1:8000/events/",
+        "https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/",
         {
           name: state.name,
           type: state.type,

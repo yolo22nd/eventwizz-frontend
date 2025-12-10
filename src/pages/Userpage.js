@@ -13,7 +13,7 @@ const UserPage = () => {
 
   let getMemes = async()=>{
     console.log("fetching response")
-    let response = await fetch('http://127.0.0.1:8000/api/memes/', {
+    let response = await fetch('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/api/memes/', {
           method:'GET',
           headers:{
             'Content-Type':'application/json',

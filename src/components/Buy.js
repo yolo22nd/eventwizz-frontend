@@ -30,7 +30,7 @@ export default function Buy() {
   var id=1;
   const fetchData = async () => {
     try {
-      const response = await fetch('http://127.0.0.1:8000/events/display/student/');
+      const response = await fetch('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/display/student/');
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }

@@ -24,7 +24,7 @@ const loadScript =(src)=>{
     const rollno=user.rollno
     let buyTickets = async()=>{
       console.log("fetching response");
-      let response = await fetch('http://127.0.0.1:8000/students/register/', {
+      let response = await fetch('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/students/register/', {
             method:'POST',
             headers:{
                 'Content-Type':'application/json',

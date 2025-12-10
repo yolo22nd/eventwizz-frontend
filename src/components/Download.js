@@ -19,7 +19,7 @@ function Download({handleClose, url, open, saved}) {
 
     let save = async()=>{
         console.log("posting meme");
-        let response = await fetch('http://127.0.0.1:8000/api/memes/', {
+        let response = await fetch('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/api/memes/', {
             method:'POST',
             headers:{
                 'Content-Type':'application/json',

@@ -23,7 +23,7 @@ function Faculty() {
 
   const getPendingEvents = async () => {
     try {
-        let res = await axios.post('http://127.0.0.1:8000/events/display/student/pending/', { fac_id: user.fac_id }, { headers: { 'Content-Type': 'application/json' } });
+        let res = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/events/display/student/pending/', { fac_id: user.fac_id }, { headers: { 'Content-Type': 'application/json' } });
         setPendingEvents(res.data.booking_list);
         if(res.data.booking_list) setRender(true);
       } catch (error) {
@@ -33,7 +33,7 @@ function Faculty() {
     
   const getPreviousEvents = async () => {
       try {
-        let res = await axios.get('http://127.0.0.1:8000/booking/display/', { headers: { 'Content-Type': 'application/json' } });
+        let res = await axios.get('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/booking/display/', { headers: { 'Content-Type': 'application/json' } });
         setPreviousEvents(res.data);
         if(res.data) setRender2(true);
     } catch (error) {
@@ -53,7 +53,7 @@ function Faculty() {
         if (b === true) {
             try {
                 for (let ev of pendingEvents) {
-                    await axios.post('http://127.0.0.1:8000/approve/', {
+                    await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/approve/', {
                         fac_id: user.fac_id,
                         event_name: ev.name
                     }, { headers:{ 'Content-Type':'application/json' } });
@@ -67,7 +67,7 @@ function Faculty() {
   }
 
   async function handleAccept(e) {
-    await axios.post('http://127.0.0.1:8000/approve/', {
+    await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/approve/', {
         fac_id: user.fac_id,
         event_name: e.name
     }, { headers:{ 'Content-Type':'application/json' } })
@@ -78,7 +78,7 @@ function Faculty() {
   async function handleReject(e) {
     try {
         let pass = prompt("Enter password to proceed");
-        let response = await axios.post('http://127.0.0.1:8000/reject/', {
+        let response = await axios.post('https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/reject/', {
             fac_id: user.fac_id,
             event_name: e.name,
             password: pass

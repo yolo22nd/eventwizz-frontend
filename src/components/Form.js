@@ -50,7 +50,7 @@ const Form = () => {
       try {
           // Get CSRF token
   
-          let response = await axios.post(`http://127.0.0.1:8000/approve/${encoded_data}/`, 
+          let response = await axios.post(`https://eventwizz-backend-student-f2dda0fmcuhycpaj.centralindia-01.azurewebsites.net/approve/${encoded_data}/`, 
           { // Pass the encoded data in the URL
               password: pass // Pass the password in the request body
           }, {
