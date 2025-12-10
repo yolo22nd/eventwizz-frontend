@@ -1,7 +1,7 @@
 import './App.css'
 import React from 'react';
 import { BrowserRouter ,Routes, Route, } from 'react-router-dom'
-import Homepage from './pages/Homepage';
+import LandingPage from './pages/LandingPage'; // Import the new page
 import Loginpage from "./pages/Loginpage";
 import Createpage from "./pages/Createpage"
 import Registerpage from "./pages/Registerpage"
@@ -26,6 +26,13 @@ function App() {
       <BrowserRouter>
           <AuthProvider>  
             <Routes>
+              {/* PUBLIC ROUTES */}
+              <Route path='/' element={<LandingPage/>} /> {/* New Landing Page */}
+              <Route path='/login' element={<Loginpage/>} />  
+              <Route path='/register' element={<Registerpage/>} />
+              <Route path="/form/:encoded_data"  element={<Form/>}/>
+
+              {/* PROTECTED ROUTES */}
               <Route element={<StudentRoutes/>}>
                 <Route path='/student' element={<Student/>}/>
                 <Route exact path='/pay' element={<DisplayRazorPay/>}/>
@@ -41,15 +48,6 @@ function App() {
               <Route element={<FacultyRoutes/>}>
                 <Route path='/Faculty' element={<Faculty/>}/>
               </Route>
-              <Route path="/form/:encoded_data"  element={<Form/>}/>
-                {/* <Route exact path='/' element={<Homepage/>}/>
-                <Route exact path='/memes' element={<Memepage/>}/>
-                <Route exact path='/saved' element={<Userpage/>}/> */}
-              {/* <Route path="/" element={<PrivateRoute Component={Homepage} />} /> */}
-              {/* <PrivateRoute Component={Homepage} path='/' exact/>   */}
-              <Route element={<Loginpage/>} path='/login'/>  
-              <Route element={<Loginpage/>} path='/'/>  
-              <Route element={<Registerpage/>} path='/register'/>  
             </Routes>
           </AuthProvider>
       </BrowserRouter>

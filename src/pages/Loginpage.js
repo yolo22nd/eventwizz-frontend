@@ -4,12 +4,17 @@ import AuthContext from "../context/AuthContext";
 
 const Loginpage = () => {
   const { loginUser } = useContext(AuthContext);
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  
+  // Initialize with Student credentials by default
+  const [username, setUsername] = useState("student");
+  const [password, setPassword] = useState("password");
+  // Track which radio button is active (default to student)
+  const [selectedRole, setSelectedRole] = useState("student");
 
   // Logic to handle autofill based on selection
   const handleUserTypeChange = (e) => {
     const type = e.target.value;
+    setSelectedRole(type); // Update the visual selection
     
     // Auto-fill credentials based on selection
     if (type === 'student') {
@@ -58,7 +63,8 @@ const Loginpage = () => {
                       id={type}
                       value={type}
                       required
-                      onChange={handleUserTypeChange} // Added handler here
+                      checked={selectedRole === type} // Controlled input: checks the specific role
+                      onChange={handleUserTypeChange}
                       className="peer sr-only"
                     />
                     <label
@@ -82,7 +88,7 @@ const Loginpage = () => {
                   name="email"
                   type="text"
                   required
-                  value={username} // Controlled input
+                  value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="block w-full rounded-xl border-0 bg-slate-800/50 py-2.5 px-4 text-white shadow-sm ring-1 ring-inset ring-slate-600 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-cyan-500 sm:text-sm sm:leading-6 transition-all"
                 />
@@ -107,7 +113,7 @@ const Loginpage = () => {
                   type="password"
                   autoComplete="current-password"
                   required
-                  value={password} // Controlled input
+                  value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="block w-full rounded-xl border-0 bg-slate-800/50 py-2.5 px-4 text-white shadow-sm ring-1 ring-inset ring-slate-600 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-cyan-500 sm:text-sm sm:leading-6 transition-all"
                 />
